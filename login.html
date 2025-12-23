@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập - TNGo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f4c81 0%, #22c55e 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .auth-container {
+      background: white;
+      padding: 50px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+    
+    .logo-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .logo-header .logo {
+      font-size: 48px;
+      font-weight: 900;
+      color: #0f4c81;
+      letter-spacing: -1px;
+      display: inline-block;
+    }
+    
+    .logo-header .logo span {
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="logo-header">
+    <div class="logo">TN<span>GO</span></div>
+  </div>
+  
+  <div class="modal-header">
+    <i class="fa-solid fa-bicycle modal-icon"></i>
+    <h2>Đăng nhập</h2>
+    <p>Chào mừng bạn quay trở lại!</p>
+  </div>
+  
+  <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+    <div class="form-group">
+      <label><i class="fa-solid fa-phone"></i> Số điện thoại</label>
+      <input type="tel" id="loginPhone" placeholder="Nhập số điện thoại" required>
+    </div>
+    
+    <div class="form-group">
+      <label><i class="fa-solid fa-lock"></i> Mật khẩu</label>
+      <input type="password" id="loginPassword" placeholder="Nhập mật khẩu" required>
+    </div>
+    
+    <button type="submit" class="btn-submit">
+      <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+    </button>
+    
+    <div class="form-footer">
+      <p>Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+      <p><a href="index.html">← Quay lại trang chủ</a></p>
+    </div>
+  </form>
+</div>
+
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  
+  const phone = document.getElementById('loginPhone').value;
+  const password = document.getElementById('loginPassword').value;
+  
+  // Kiểm tra thông tin đăng nhập
+  const userData = localStorage.getItem('tngo_user_' + phone);
+  
+  if (userData) {
+    const user = JSON.parse(userData);
+    if (user.password === password) {
+      sessionStorage.setItem('tngo_current_user', JSON.stringify(user));
+      alert('Đăng nhập thành công!');
+      // ✅ SỬA: Chuyển hướng đến dashboard.html thay vì page.html
+      window.location.href = 'dashboard.html';
+    } else {
+      alert('Mật khẩu không đúng!');
+    }
+  } else {
+    alert('Số điện thoại chưa được đăng ký!');
+  }
+}
+</script>
+</body>
+</html>

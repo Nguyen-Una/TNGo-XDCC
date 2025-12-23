@@ -1,0 +1,442 @@
+/* ==================== WALLET.CSS - CHỈ CHO VÍ & HÓA ĐƠN ==================== */
+/* KHÔNG ẢNH HƯỞNG ĐẾN PROFILE */
+
+.wallet {
+  background: linear-gradient(135deg, #0f4c81 0%, #22c55e 100%);
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(15, 76, 129, 0.3);
+}
+
+.wallet-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.wallet-header p {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.wallet-header h1 {
+  font-size: 52px;
+  font-weight: 900;
+  margin: 0;
+  color: white;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Amount Selection Grid - 2x2 VUÔNG - CỐ ĐỊNH */
+.amount-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  max-width: 450px;
+  margin: 0 auto 30px;
+  aspect-ratio: 1;
+}
+
+.amount-box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amount-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amount-box:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: white;
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.amount-box.selected {
+  background: white;
+  border-color: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.amount-box.selected .amount-value {
+  color: #0f4c81;
+}
+
+/* Checkmark when selected */
+.amount-box::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.amount-box.selected::before {
+  opacity: 1;
+  background: #22c55e;
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.amount-value {
+  font-size: 26px;
+  font-weight: 900;
+  color: white;
+  text-align: center;
+  user-select: none;
+}
+
+/* Top Up Button - RIÊNG BIỆT */
+.btn-topup {
+  width: 100%;
+  padding: 18px 40px;
+  background: white;
+  color: #0f4c81;
+  border: none;
+  border-radius: 16px;
+  font-weight: 900;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-topup:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  background: #f0fdf4;
+}
+
+.btn-topup:active {
+  transform: translateY(-1px);
+}
+
+.btn-topup:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-topup i {
+  font-size: 24px;
+}
+
+/* Transaction History */
+.transaction-history {
+  margin-top: 30px;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.transaction-history h3 {
+  font-size: 24px;
+  color: #0f4c81;
+  margin-bottom: 25px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.transaction-history h3 i {
+  color: #22c55e;
+  font-size: 26px;
+}
+
+/* Transaction List */
+#transactionList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.transaction-item:hover {
+  background: #f1f5f9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateX(2px);
+}
+
+.transaction-item.topup {
+  border-left-color: #22c55e;
+}
+
+.transaction-item.payment {
+  border-left-color: #ef4444;
+}
+
+.transaction-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.transaction-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.transaction-item.topup .transaction-icon {
+  background: #dcfce7;
+  color: #22c55e;
+}
+
+.transaction-item.payment .transaction-icon {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.transaction-details h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.transaction-time {
+  font-size: 13px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.transaction-time i {
+  font-size: 12px;
+}
+
+.transaction-amount {
+  font-size: 22px;
+  font-weight: 900;
+  text-align: right;
+}
+
+.transaction-item.topup .transaction-amount {
+  color: #22c55e;
+}
+
+.transaction-item.payment .transaction-amount {
+  color: #ef4444;
+}
+
+/* Empty State */
+.empty-transactions {
+  text-align: center;
+  padding: 60px 20px;
+  color: #94a3b8;
+}
+
+.empty-transactions i {
+  font-size: 64px;
+  opacity: 0.3;
+  margin-bottom: 15px;
+}
+
+.empty-transactions p {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .amount-grid {
+    gap: 15px;
+    max-width: 350px;
+  }
+
+  .amount-value {
+    font-size: 22px;
+  }
+
+  .wallet-header h1 {
+    font-size: 40px;
+  }
+
+  .btn-topup {
+    padding: 16px 32px;
+    font-size: 18px;
+  }
+
+  .transaction-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .transaction-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .transaction-amount {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .amount-grid {
+    max-width: 300px;
+    gap: 12px;
+  }
+
+  .amount-value {
+    font-size: 20px;
+  }
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.transaction-item .amount {
+  font-weight: 600;
+}
+
+.transaction-item .time {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* ===== LỊCH SỬ GIAO DỊCH – CẢI TIẾN GIAO DIỆN ===== */
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px; /* khoảng cách giữa các giao dịch */
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 24px;
+  border-radius: 14px;
+
+  background: #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+/* Số tiền */
+.transaction-amount {
+  font-size: 20px;        /* TO HƠN */
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Giao dịch trừ tiền */
+.transaction-amount.negative {
+  color: #ef4444;
+}
+
+/* Giao dịch cộng tiền */
+.transaction-amount.positive {
+  color: #22c55e;
+}
+
+/* Thời gian */
+.transaction-time {
+  font-size: 14px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* Viền màu bên trái */
+.transaction-item::before {
+  content: "";
+  width: 6px;
+  height: 100%;
+  border-radius: 6px;
+  margin-right: 16px;
+}
+
+.transaction-item.negative::before {
+  background: #ef4444;
+}
+
+.transaction-item.positive::before {
+  background: #22c55e;
+}
+
+.amount-box.selected {
+  background: white;
+  border-color: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.4);
+}
+
+.amount-box.selected .amount-value {
+  color: #0f4c81;
+}
+
+/* Dấu ✓ */
+.amount-box.selected::before {
+  content: "✓";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: white;
+  font-weight: 900;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

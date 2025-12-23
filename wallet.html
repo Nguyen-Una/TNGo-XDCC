@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Ví của bạn</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wallet.css">
+</head>
+
+<body>
+
+  <div class="page">
+    <h2>Ví của bạn</h2>
+
+    <div class="card wallet">
+      <p>Số dư hiện tại</p>
+      <h1 id="balance">0</h1>
+
+      <!-- CHỌN MỆNH GIÁ -->
+      <div class="amount-grid">
+        <div class="amount-box" data-amount="50000">50.000đ</div>
+        <div class="amount-box" data-amount="100000">100.000đ</div>
+        <div class="amount-box" data-amount="200000">200.000đ</div>
+        <div class="amount-box" data-amount="500000">500.000đ</div>
+      </div>
+
+      <button class="btn-topup" id="btnTopup">
+        💰 Nạp tiền
+      </button>
+    </div>
+
+    <!-- LỊCH SỬ -->
+    <div class="card">
+      <h3>Lịch sử giao dịch</h3>
+      <div id="transactionList"></div>
+    </div>
+  </div>
+
+  <!-- JS LOAD CUỐI BODY -->
+  <script src="wallet.js"></script>
+</body>
+</html>

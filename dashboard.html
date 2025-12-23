@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - TNGo</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="wallet.css">
+  <link rel="stylesheet" href="rent.css">  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+</head>
+
+<body>
+
+<!-- ===== POPUP ĐANG THUÊ XE ===== -->
+<!-- RENT POPUP (NEW DESIGN) -->
+<div id="rentPopup" class="rent-popup hidden" onclick="goToReturnBike()">
+  <div class="rent-popup-title">
+    BẠN ĐANG TRONG CHUYẾN ĐI!
+  </div>
+
+  <div class="rent-popup-sub">
+    Đang thuê xe
+  </div>
+
+  <div id="rentPopupTimer" class="rent-popup-timer">
+    00:00:00
+  </div>
+</div>
+
+
+<header class="dashboard-header">
+  <div class="logo">TN<span>GO</span></div>
+  <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+</header>
+
+<section class="dashboard-hero">
+  <div class="hero-card">
+    <h1>Xin chào, <span id="userName"></span></h1>
+    <p class="subtitle">Chào mừng bạn quay trở lại TNGo</p>
+
+    <div class="customer-badge">
+      <i class="fa-solid fa-id-card"></i>
+      <span id="customerId"></span>
+    </div>
+  </div>
+</section>
+
+
+<div class="dashboard-actions">
+
+  <div class="dashboard-card" onclick="showSection('rent')">
+    <i class="fa-solid fa-bicycle"></i>
+    <h3>Thuê / Trả xe</h3>
+  </div>
+
+  <div class="dashboard-card" onclick="showSection('wallet')">
+    <i class="fa-solid fa-wallet"></i>
+    <h3>Ví & Hoá đơn</h3>
+  </div>
+
+  <div class="dashboard-card" onclick="showSection('profile')">
+    <i class="fa-solid fa-user"></i>
+    <h3>Thông tin cá nhân</h3>
+  </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+<script src="rent.js"></script>
+<script src="wallet.js"></script>
+<script src="profile.js"></script>
+
+</body>
+</html>
+
+<!-- ===== CHỨC NĂNG ===== -->
+<section id="rent" class="feature-section">
+  <h2>Thuê / Trả xe</h2>
+
+ <!-- STEP 1: Nhập mã xe + chọn trạm thuê -->
+<div id="rentStep1" class="card">
+
+  <!-- Nhập mã xe + nút thuê -->
+  <div class="rent-input-container">
+    <div class="input-wrapper">
+      <i class="fa-solid fa-bicycle input-icon"></i>
+      <input type="text" id="bikeCode"
+             placeholder="Nhập mã xe (VD: BIKE001)"
+             maxlength="20">
+    </div>
+
+    <button class="btn-rent-start" onclick="startRent()">
+      <i class="fa-solid fa-play"></i>
+      Thuê xe
+    </button>
+  </div>
+
+  <!-- 🔥 CHỌN TRẠM THUÊ (THÊM MỚI – RẤT QUAN TRỌNG) -->
+  <div class="section-header" style="margin-top: 30px">
+    <i class="fa-solid fa-location-dot"></i>
+    <h3>Chọn trạm thuê</h3>
+  </div>
+
+  <!-- JS sẽ render trạm vào đây -->
+  <div class="station-list" id="startStationList"></div>
+
+</div>
+
+
+  <!-- STEP 2: Đang thuê xe -->
+  <div id="rentStep2" class="card hidden">
+    <!-- Success Banner -->
+    <div class="success-banner">
+      <div class="success-icon-large">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3>Thuê xe thành công!</h3>
+      <p>Chúc bạn có chuyến đi vui vẻ và an toàn</p>
+    </div>
+    
+    <!-- Rental Info Card -->
+    <div class="rental-info-card">
+      <div class="rental-header">
+        <i class="fa-solid fa-bicycle"></i>
+        <span>Thông tin chuyến đi</span>
+      </div>
+      
+      <div class="rental-details">
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fa-solid fa-qrcode"></i>
+          </div>
+          <div class="detail-content">
+            <span class="detail-label">Mã xe</span>
+            <span class="detail-value" id="displayBikeCode">-</span>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div class="detail-content">
+            <span class="detail-label">Thời gian thuê</span>
+            <span class="detail-value" id="displayRentTime">-</span>
+          </div>
+        </div>
+
+        <div class="detail-item highlight">
+          <div class="detail-icon">
+            <i class="fa-solid fa-hourglass-half"></i>
+          </div>
+          <div class="detail-content">
+            <span class="detail-label">Đang thuê</span>
+            <span class="detail-value timer" id="displayDuration">0 phút</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Return Button -->
+    <button class="btn-return-bike" onclick="returnBike()">
+      <i class="fa-solid fa-hand-holding"></i>
+      Trả xe ngay
+    </button>
+  </div>
+
+  <!-- STEP 3: Chọn trạm trả xe -->
+  <div id="rentStep3" class="card hidden">
+    <button class="btn-back" onclick="backToRiding()">
+      <i class="fa-solid fa-arrow-left"></i> Quay lại
+    </button>
+
+    <div class="section-header">
+      <i class="fa-solid fa-location-dot"></i>
+      <h3>Chọn trạm trả xe</h3>
+    </div>
+    
+    <div class="station-list" id="stationList"></div>
+
+    <button class="btn btn-confirm" id="confirmStationBtn" onclick="confirmStation()" disabled>
+      <i class="fa-solid fa-check-circle"></i> Xác nhận trả xe
+    </button>
+  </div>
+
+  <!-- STEP 4: Thanh toán -->
+  <div id="rentStep4" class="card hidden">
+    <div class="section-header center">
+      <i class="fa-solid fa-receipt"></i>
+      <h3>Thông tin thanh toán</h3>
+    </div>
+
+    <div class="wallet-display">
+      <span class="wallet-label">
+        <i class="fa-solid fa-wallet"></i> Số dư ví hiện tại
+      </span>
+      <span class="wallet-amount" id="currentBalance">0đ</span>
+    </div>
+
+    <div class="info-box">
+      <div class="info-row">
+        <span class="info-label">
+          <i class="fa-solid fa-bicycle"></i> Mã xe
+        </span>
+        <span class="info-value" id="paymentBikeCode"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">
+          <i class="fa-solid fa-clock"></i> Thời gian thuê
+        </span>
+        <span class="info-value" id="paymentRentTime"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">
+          <i class="fa-solid fa-clock-rotate-left"></i> Thời gian trả
+        </span>
+        <span class="info-value" id="paymentReturnTime"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">
+          <i class="fa-solid fa-hourglass-half"></i> Thời gian sử dụng
+        </span>
+        <span class="info-value" id="paymentDuration"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">
+          <i class="fa-solid fa-location-dot"></i> Trạm trả
+        </span>
+        <span class="info-value" id="paymentStation"></span>
+      </div>
+    </div>
+
+    <div class="price-highlight">
+      <div class="price-label">TỔNG TIỀN THANH TOÁN</div>
+      <div class="price-value" id="totalPrice">0đ</div>
+    </div>
+
+    <button class="btn btn-payment" onclick="processPayment()">
+      <i class="fa-solid fa-credit-card"></i> Thanh toán
+    </button>
+  </div>
+
+  <!-- STEP 5: Hoàn thành -->
+  <div id="rentStep5" class="card hidden">
+    <div class="success-banner">
+      <div class="success-icon-large">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <h3>Thanh toán thành công!</h3>
+      <p>Cảm ơn bạn đã sử dụng dịch vụ TNGo</p>
+    </div>
+
+    <div class="info-box">
+      <div class="info-row">
+        <span class="info-label">Số tiền đã thanh toán</span>
+        <span class="info-value success-color" id="paidAmount"></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Số dư còn lại</span>
+        <span class="info-value" id="remainingBalance"></span>
+      </div>
+    </div>
+
+    <button class="btn btn-rent" onclick="newRent()">
+      <i class="fa-solid fa-bicycle"></i> Thuê xe mới
+    </button>
+  </div>
+</section>
+
+<!-- ===== CHỈ THAY THẾ PHẦN #wallet TRONG dashboard.html ===== -->
+<!-- ===== KHÔNG ĐỤng VÀO #profile VÀ CÁC PHẦN KHÁC ===== -->
+
+<section id="wallet" class="feature-section">
+  <h2>Ví & Hóa đơn</h2>
+
+  <!-- Balance Card -->
+  <div class="card wallet">
+    <div class="wallet-header">
+      <p>Số dư hiện tại</p>
+      <h1 id="balance">0đ</h1>
+    </div>
+
+    <!-- Amount Selection Grid - 2x2 VUÔNG -->
+    <div class="amount-grid">
+      <div class="amount-box" data-amount="50000" onclick="selectAmount(50000)">
+        <div class="amount-content">
+          <span class="amount-value">50.000đ</span>
+        </div>
+      </div>
+      <div class="amount-box" data-amount="100000" onclick="selectAmount(100000)">
+        <div class="amount-content">
+          <span class="amount-value">100.000đ</span>
+        </div>
+      </div>
+      <div class="amount-box" data-amount="200000" onclick="selectAmount(200000)">
+        <div class="amount-content">
+          <span class="amount-value">200.000đ</span>
+        </div>
+      </div>
+      <div class="amount-box" data-amount="500000" onclick="selectAmount(500000)">
+        <div class="amount-content">
+          <span class="amount-value">500.000đ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Up Button -->
+     
+    <button class="btn-topup" onclick="confirmTopUp()">
+      <i class="fa-solid fa-wallet"></i> Nạp tiền
+    </button>
+  </div>
+
+  <!-- Transaction History -->
+  <div class="card transaction-history">
+    <h3><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử giao dịch</h3>
+    <div id="transactionList">
+      <!-- Transactions will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="feature-section">
+  <h2>Thông tin cá nhân</h2>
+
+  <div class="card profile-card">
+
+    <div class="profile-header">
+      <div class="avatar">
+        <i class="fa-solid fa-user"></i>
+      </div>
+      <div>
+        <h3 id="profile-name"></h3>
+        <p class="profile-id">Mã KH: <span id="profile-id"></span></p>
+      </div>
+    </div>
+
+    <div class="profile-info">
+
+      <div class="info-row">
+        <label>Họ tên</label>
+        <input type="text" id="name" disabled>
+      </div>
+
+      <div class="info-row">
+        <label>Số điện thoại</label>
+        <input type="text" id="phone" disabled>
+      </div>
+
+      <div class="info-row">
+        <label>Giới tính</label>
+        <select id="gender" disabled>
+          <option value="">Chưa cập nhật</option>
+          <option value="Nam">Nam</option>
+          <option value="Nữ">Nữ</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <!-- ĐỔI MẬT KHẨU -->
+      <div class="form-group">
+        <label>Mật khẩu hiện tại</label>
+        <input type="password" id="currentPassword" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Mật khẩu mới</label>
+        <input type="password" id="newPassword" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Xác nhận mật khẩu mới</label>
+        <input type="password" id="confirmPassword" disabled>
+      </div>
+
+    </div>
+
+  <div class="profile-actions">
+  <button id="editBtn" class="btn-edit">
+    ✏️ Chỉnh sửa
+  </button>
+
+  <button id="saveBtn" class="btn-save hidden">
+    💾 Lưu
+  </button>
+
+  <button id="cancelBtn" class="btn-cancel hidden">
+    ❌ Hủy
+  </button>
+</div>
+
+<div id="profileMessage" class="profile-message hidden"></div>
+
+<!-- Thông báo trạng thái -->
+<div id="profileMessage" class="profile-message hidden"></div>
+
+<!-- 🔔 THÔNG BÁO TRẠNG THÁI -->
+<div id="profileMessage" class="profile-message hidden"></div>
+
+    </div>
+
+  </div>
+</section>
+

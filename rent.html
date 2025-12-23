@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thuê / Trả xe - TNGo</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rent.css">
+</head>
+
+<body>
+
+<div class="page">
+  <h2>Thuê / Trả xe</h2>
+
+  <!-- ================= STEP 1: THUÊ XE ================= -->
+  <div id="rentStep1" class="card">
+    <h3>Bắt đầu chuyến đi</h3>
+
+    <div class="rent-form">
+      <input
+        type="text"
+        id="bikeCode"
+        placeholder="Nhập mã xe"
+        autocomplete="off"
+      />
+
+      <!-- CHỌN TRẠM THUÊ -->
+      <div class="station-select">
+        <p class="station-title">Chọn trạm thuê</p>
+        <div id="startStationList" class="station-list"></div>
+      </div>
+
+      <button type="button" onclick="startRent()">
+        🚲 Bắt đầu chuyến đi
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= STEP 2: ĐANG THUÊ ================= -->
+  <div id="rentStep2" class="card hidden">
+    <h3>Thông tin chuyến đi</h3>
+
+    <div class="info-row">
+      <strong>Mã xe:</strong>
+      <span id="displayBikeCode"></span>
+    </div>
+
+    <div class="info-row">
+      <strong>Thời gian bắt đầu thuê:</strong>
+      <span id="displayRentTime"></span>
+    </div>
+
+    <div class="info-row highlight">
+      <strong>Đang thuê:</strong>
+      <span id="displayDuration">00:00:00</span>
+    </div>
+
+    <button type="button" onclick="returnBike()" class="btn-danger">
+      ⛔ Trả xe
+    </button>
+  </div>
+
+  <!-- ================= STEP 3: CHỌN TRẠM TRẢ ================= -->
+  <div id="rentStep3" class="card hidden">
+    <button class="btn-back" type="button" onclick="backToRiding()">
+      ← Quay lại
+    </button>
+
+    <h3>Chọn trạm trả xe</h3>
+    <div id="stationList" class="station-list"></div>
+
+    <button
+      id="confirmStationBtn"
+      type="button"
+      onclick="confirmStation()"
+      disabled
+    >
+      ✔ Xác nhận trả xe
+    </button>
+  </div>
+
+  <!-- ================= STEP 4: HÓA ĐƠN ================= -->
+<div id="rentStep4" class="rent-step hidden">
+  <h3>🧾 Hóa đơn thuê xe</h3>
+
+  <p>Mã xe: <strong id="paymentBikeCode"></strong></p>
+  <p>Tuyến đường: <strong id="paymentStation"></strong></p>
+  <p>Thời gian thuê: <strong id="paymentDuration"></strong></p>
+  <p>Bắt đầu: <strong id="paymentRentTime"></strong></p>
+  <p>Kết thúc: <strong id="paymentReturnTime"></strong></p>
+
+  <hr>
+
+  <p>Tổng tiền: <strong id="totalPrice"></strong></p>
+  <p>Số dư hiện tại: <strong id="currentBalance"></strong></p>
+
+  <!-- 🔥 THÔNG BÁO THIẾU TIỀN -->
+  <p id="paymentNotice" class="payment-notice hidden"></p>
+
+  <!-- 🔥 NÚT THANH TOÁN (PHẢI CÓ ID NÀY) -->
+  <button
+    id="payBtn"
+    class="btn-primary"
+    onclick="processPayment()">
+    Xác nhận thanh toán
+  </button>
+</div>
+
+
+  <!-- ================= STEP 5: HOÀN TẤT ================= -->
+  <div id="rentStep5" class="card hidden">
+    <h3>✅ Thanh toán thành công</h3>
+
+    <p>Số dư còn lại: <strong id="remainingBalance"></strong></p>
+
+    <button type="button" onclick="newRent()">
+      🔄 Thuê xe mới
+    </button>
+  </div>
+</div>
+
+<script src="rent.js"></script>
+</body>
+</html>

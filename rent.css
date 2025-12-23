@@ -1,0 +1,656 @@
+/* ===== RENT SECTION STYLES ===== */
+/* Priority: Override all default styles */
+
+#rent .card {
+  background: white;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Rent Input Container - Ô nhập và nút cùng hàng */
+#rent .rent-input-container {
+  display: flex !important;
+  gap: 15px;
+  align-items: stretch;
+  width: 100%;
+}
+
+#rent .input-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+#rent .input-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #22c55e;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#rent .input-wrapper input[type="text"],
+#rent #bikeCode {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 65px;
+  padding: 20px 20px 20px 60px !important;
+  border: 3px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s;
+  background: white !important;
+  font-family: inherit;
+  color: #0f4c81 !important;
+  box-sizing: border-box;
+}
+
+#rent .input-wrapper input[type="text"]:focus,
+#rent #bikeCode:focus {
+  outline: none !important;
+  border-color: #22c55e !important;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15) !important;
+}
+
+#rent .input-wrapper input[type="text"]::placeholder,
+#rent #bikeCode::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Nút Thuê Xe - To và nổi bật */
+#rent .btn-rent-start {
+  padding: 20px 40px !important;
+  border: none !important;
+  border-radius: 16px !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+  background: linear-gradient(135deg, #22c55e, #16a34a) !important;
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4) !important;
+  transition: all 0.3s;
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  min-width: 160px;
+  justify-content: center;
+}
+
+#rent .btn-rent-start:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.5) !important;
+}
+
+#rent .btn-rent-start:active {
+  transform: translateY(-1px);
+}
+
+#rent .btn-rent-start i {
+  font-size: 20px;
+}
+
+/* Success Banner */
+#rent .success-banner {
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+  border: 3px solid #22c55e;
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#rent .success-icon-large {
+  font-size: 80px;
+  color: #22c55e;
+  margin-bottom: 20px;
+  animation: scaleIn 0.6s ease;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0) rotate(-180deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+#rent .success-banner h3 {
+  font-size: 28px;
+  color: #0f4c81;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+#rent .success-banner p {
+  color: #16a34a;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Rental Info Card */
+#rent .rental-info-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #e2e8f0;
+  margin-bottom: 25px;
+}
+
+#rent .rental-header {
+  background: linear-gradient(135deg, #0f4c81, #1e5a99);
+  color: white;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#rent .rental-header i {
+  font-size: 24px;
+}
+
+#rent .rental-details {
+  padding: 25px;
+}
+
+#rent .detail-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  transition: all 0.3s;
+}
+
+#rent .detail-item:last-child {
+  margin-bottom: 0;
+}
+
+#rent .detail-item:hover {
+  background: #f1f5f9;
+  transform: translateX(4px);
+}
+
+#rent .detail-item.highlight {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 2px solid #fbbf24;
+}
+
+#rent .detail-icon {
+  width: 50px;
+  height: 50px;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#rent .detail-icon i {
+  font-size: 24px;
+  color: #22c55e;
+}
+
+#rent .detail-item.highlight .detail-icon i {
+  color: #f59e0b;
+}
+
+#rent .detail-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#rent .detail-label {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+#rent .detail-value {
+  font-size: 18px;
+  color: #0f4c81;
+  font-weight: 800;
+}
+
+#rent .detail-value.timer {
+  color: #f59e0b;
+  font-size: 22px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Button Trả Xe - Lớn và nổi bật */
+#rent .btn-return-bike {
+  width: 100%;
+  padding: 22px;
+  border: none;
+  border-radius: 16px;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#rent .btn-return-bike:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(239, 68, 68, 0.5);
+}
+
+#rent .btn-return-bike:active {
+  transform: translateY(-1px);
+}
+
+#rent .btn-return-bike i {
+  font-size: 24px;
+}
+
+/* Section Header */
+#rent .section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 3px solid #e2e8f0;
+}
+
+#rent .section-header.center {
+  justify-content: center;
+}
+
+#rent .section-header i {
+  font-size: 28px;
+  color: #22c55e;
+}
+
+#rent .section-header h3 {
+  font-size: 24px;
+  color: #0f4c81;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* Button Styles */
+#rent .btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#rent .btn-rent {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+#rent .btn-rent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4);
+}
+
+#rent .btn-confirm {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+#rent .btn-confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+#rent .btn-payment {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+#rent .btn-payment:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+}
+
+#rent .btn-back {
+  background: #f1f5f9;
+  color: #64748b;
+  margin-bottom: 20px;
+  font-weight: 600;
+  padding: 14px;
+  font-size: 15px;
+}
+
+#rent .btn-back:hover {
+  background: #e2e8f0;
+  color: #334155;
+  transform: translateX(-2px);
+}
+
+#rent .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Info Box */
+#rent .info-box {
+  background: #f8fafc;
+  padding: 25px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 2px solid #e2e8f0;
+}
+
+#rent .info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+#rent .info-row:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+#rent .info-label {
+  font-weight: 600;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+#rent .info-label i {
+  width: 20px;
+  text-align: center;
+  color: #22c55e;
+}
+
+#rent .info-value {
+  font-weight: 700;
+  color: #0f4c81;
+  font-size: 16px;
+  text-align: right;
+}
+
+#rent .info-value.success-color {
+  color: #22c55e;
+}
+
+/* Station List */
+#rent .station-list {
+  display: grid;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+
+#rent .station-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+#rent .station-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+#rent .station-list::-webkit-scrollbar-thumb {
+  background: #22c55e;
+  border-radius: 10px;
+}
+
+#rent .station-list::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+#rent .station-item {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#rent .station-item:hover {
+  border-color: #22c55e;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+}
+
+#rent .station-item.selected {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+#rent .station-name {
+  font-weight: 700;
+  color: #0f4c81;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+}
+
+#rent .station-name i {
+  color: #22c55e;
+}
+
+#rent .station-address {
+  font-size: 14px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#rent .station-address i {
+  color: #94a3b8;
+}
+
+#rent .station-bikes {
+  font-size: 13px;
+  color: #22c55e;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Price Highlight */
+#rent .price-highlight {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  margin: 20px 0;
+  border: 3px solid #fbbf24;
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.3);
+}
+
+#rent .price-label {
+  font-size: 15px;
+  color: #92400e;
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+#rent .price-value {
+  font-size: 40px;
+  font-weight: 900;
+  color: #b45309;
+}
+
+/* Wallet Display */
+#rent .wallet-display {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  padding: 20px 25px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border: 2px solid #3b82f6;
+}
+
+#rent .wallet-label {
+  font-weight: 600;
+  color: #1e40af;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+}
+
+#rent .wallet-amount {
+  font-size: 22px;
+  font-weight: 900;
+  color: #1e3a8a;
+}
+
+/* Hidden class */
+#rent .hidden {
+  display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #rent .rent-input-container {
+    flex-direction: column !important;
+  }
+
+  #rent .btn-rent-start {
+    min-width: 100% !important;
+    padding: 18px !important;
+  }
+
+  #rent .input-wrapper input[type="text"],
+  #rent #bikeCode {
+    padding: 18px 18px 18px 55px !important;
+    font-size: 16px !important;
+  }
+
+  #rent .success-banner {
+    padding: 30px 20px;
+  }
+
+  #rent .success-icon-large {
+    font-size: 60px;
+  }
+
+  #rent .success-banner h3 {
+    font-size: 22px;
+  }
+
+  #rent .rental-details {
+    padding: 20px;
+  }
+
+  #rent .detail-item {
+    padding: 16px;
+    gap: 15px;
+  }
+
+  #rent .detail-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  #rent .detail-icon i {
+    font-size: 20px;
+  }
+
+  #rent .detail-value {
+    font-size: 16px;
+  }
+
+  #rent .detail-value.timer {
+    font-size: 18px;
+  }
+
+  #rent .btn-return-bike {
+    font-size: 18px;
+    padding: 18px;
+  }
+
+  #rent .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #rent .info-value {
+    text-align: left;
+    font-size: 15px;
+  }
+
+  #rent .wallet-display {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  #rent .price-value {
+    font-size: 32px;
+  }
+
+  #rent .station-list {
+    max-height: 300px;
+  }
+}
